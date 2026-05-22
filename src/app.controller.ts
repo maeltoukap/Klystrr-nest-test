@@ -1,12 +1,20 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
+@ApiTags('App')
 @Controller()
 export class AppController {
-  constructor(private readonly appService: AppService) {}
+  @Get('welcome')
+  @ApiOperation({ summary: 'Welcome message' })
+  @ApiResponse({ status: 200, description: 'Returns a welcome message.' })
+  welcome(): { message: string } {
+    return { message: 'Welcome to the API!' };
+  }
 
-  @Get()
-  getHello(): string {
-    return this.appService.getHello();
+  @Get('test')
+  @ApiOperation({ summary: 'Test route' })
+  @ApiResponse({ status: 200, description: 'Returns a test message.' })
+  test(): { message: string; status: string } {
+    return { message: 'Test route is working!', status: 'ok' };
   }
 }
